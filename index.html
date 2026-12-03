@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mier op de Muur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+  
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D-wereld: bestuur de mier"></canvas>
+<div id="mood" aria-hidden="true"></div>
+
+<div class="hud tl">
+  <div class="chip brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#e8a33d"><ellipse cx="12" cy="17" rx="4" ry="5"/><circle cx="12" cy="10.5" r="2.4"/><circle cx="12" cy="5.8" r="2.8"/></g><g stroke="#e8a33d" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M10.5 3.6 8 1M13.5 3.6 16 1M10 10l-5-2M14 10l5-2M10 11.5l-5 1.5M14 11.5l5 1.5M10.5 13l-4 5M13.5 13l4 5"/></g></svg>
+    Mier op de Muur
+  </div>
+  <div class="chip status" id="status">Testkamer geladen · sleep een .glb hierheen</div>
+  <div class="chip surface"><svg id="gravity" viewBox="-20 -20 40 40" aria-label="Richting van de zwaartekracht"><circle r="17" fill="none" stroke="rgba(243,234,219,.25)"/><g id="gArrow"><line y1="-9" y2="10" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/><path d="M-6 5 0 13 6 5" fill="none" stroke="#e8a33d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Op de <b id="surfName">vloer</b></span></div>
+</div>
+
+<div class="hud tr">
+  <button id="webBtn" class="web" type="button">Web schieten <kbd>spatie</kbd></button>
+  <label class="chip size" for="sizeRange">Grootte <input id="sizeRange" type="range" min="0.5" max="10" step="0.5" value="3"><output id="sizeOut">3 cm</output></label>
+  <button id="lampBtn" type="button">Lampen: aan</button>
+  <button id="camBtn" type="button">Camera: kop</button>
+  <button id="resetBtn" type="button">Terug naar start</button>
+  <label class="btn" for="fileIn">GLB laden</label>
+  <input id="fileIn" type="file" accept=".glb,.gltf,model/gltf-binary" hidden>
+</div>
+
+<div class="hud bl">
+  <div class="chip keys"><kbd>W</kbd><kbd>S</kbd> kruipen · <kbd>A</kbd><kbd>D</kbd> draaien · <kbd>Shift</kbd> rennen<br>muis = rondkijken + richten · klik/<kbd>Spatie</kbd> = web<br><kbd>C</kbd> camera · <kbd>L</kbd> lampen · <kbd>R</kbd> reset</div>
+</div>
+<div class="hud bl" id="stickWrap"><div id="stick" aria-label="Joystick"><i></i></div></div>
+<div class="hud br" id="webTouchWrap"><button id="webTouch" type="button" aria-label="Web schieten">Web</button></div>
+<div id="aim" aria-hidden="true"></div>
+<div id="lockHint" class="chip" hidden>Klik in het beeld om met de muis te richten · klik = web · <kbd>Esc</kbd> = muis los</div>
+
+<div id="start">
+  <div class="card">
+    <h1>Mier op de <span>Muur</span></h1>
+    <p>Je bent een mier in een slaapkamer. Kruip over de vloer, de muur op en ondersteboven over het plafond. De camera zit vast op je kop, dus de kamer draait mee.</p>
+    <p>Dit is nog een nepkamer van blokken. Sleep je Polycam-scan (.glb) op het scherm en je kruipt door je eigen kamer.</p>
+    <div class="row"><button class="primary" id="goBtn" type="button">Begin met kruipen</button><label class="btn" for="fileIn">Eigen kamer laden</label></div>
+    <div class="scale">Schaal: 1 eenheid = 1 meter · een echte mier is 0,5–1 cm</div>
+  </div>
+</div>
+<div id="drop" hidden>Laat los om je kamer te laden</div>
+<div id="toast" class="chip" hidden></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

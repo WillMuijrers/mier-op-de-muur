@@ -1,0 +1,19 @@
+{
+  "name": "mier-op-de-muur",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "sh scripts/deploy.sh"
+  },
+  "dependencies": {
+    "three": "0.147.0",
+    "three-mesh-bvh": "0.5.23"
+  },
+  "devDependencies": {
+    "vite": "5.4.11"
+  }
+}

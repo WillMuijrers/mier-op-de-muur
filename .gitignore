@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+
+# Eigen personage: blijft op je eigen computer.
+# (Modellen van bestaande personages mag je meestal niet openbaar verspreiden.)
+public/personage.glb
